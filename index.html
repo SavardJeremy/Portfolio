@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-palette="houblon">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,16 +10,101 @@
 
   <style>
     /* ── Design tokens ── */
-    :root {
+    /* Palette : change data-palette sur la balise <html> en haut du fichier
+       ("houblon", "velo", "encre" ou "terracotta").
+       Pour les comparer en direct : ouvre le site avec ?couleurs à la fin de l'adresse. */
+    :root, [data-palette="houblon"] {           /* Vert houblon + moutarde + bordeaux */
+      --cream:   #f4efe5;
+      --card-bg: #fbf8f2;
+      --blush:   #e6dcc3;
+      --accent:  #2f5a45;  --accent-rgb: 47,90,69;
+      --sage:    #a87a12;  --sage-rgb: 200,150,42;
+      --pop:     #d9a531;
+      --wine:    #7a2e3a;
+      --dark:    #1e2620;
+      --mid:     #5d665b;
+      --light-text: #8d9488;
+      --section-gap: 120px;
+    }
+    [data-palette="velo"] {                     /* Rouge vélo rétro + marine + jaune */
+      --cream:   #fbf3e2;
+      --card-bg: #fffaf1;
+      --blush:   #f5d9bb;
+      --accent:  #c4432c;  --accent-rgb: 196,67,44;
+      --sage:    #26306b;  --sage-rgb: 38,48,107;
+      --pop:     #eaa823;
+      --wine:    #26306b;
+      --dark:    #1b1d38;
+      --mid:     #5c5a6c;
+      --light-text: #8f8c9c;
+    }
+    [data-palette="encre"] {                    /* Bleu encre + orange */
+      --cream:   #f3f2ee;
+      --card-bg: #fbfaf7;
+      --blush:   #dcdff0;
+      --accent:  #36428f;  --accent-rgb: 54,66,143;
+      --sage:    #c4661f;  --sage-rgb: 232,138,60;
+      --pop:     #f0a04b;
+      --wine:    #c4661f;
+      --dark:    #1d2033;
+      --mid:     #5c6072;
+      --light-text: #8f92a3;
+    }
+    [data-palette="terracotta"] {               /* Palette d'origine */
       --cream:   #f5ede4;
+      --card-bg: #faf4ef;
       --blush:   #e8d0c0;
-      --terracotta: #c17f5e;
-      --sage:    #8a9e8c;
+      --accent:  #c17f5e;  --accent-rgb: 193,127,94;
+      --sage:    #6f8571;  --sage-rgb: 138,158,140;
+      --pop:     #e3b67e;
+      --wine:    #8a4b3a;
       --dark:    #2a2219;
       --mid:     #7a6a58;
       --light-text: #9e8e80;
-      --card-bg: #faf4ef;
-      --section-gap: 120px;
+    }
+    body, section, .card, nav, .tag, .link-pill { transition: background-color .4s, color .4s, border-color .4s; }
+
+    /* ── Sélecteur de palette (visible seulement avec ?couleurs) ── */
+    .palette-picker {
+      position: fixed; right: 20px; bottom: 20px; z-index: 200;
+      display: none; gap: 10px; align-items: center;
+      padding: 10px 14px; border-radius: 40px;
+      background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb),.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,.12); font-size: .75rem; color: var(--mid);
+    }
+    .palette-picker.on { display: flex; }
+    .palette-picker button {
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+      border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+    }
+    .palette-picker button.active { box-shadow: 0 0 0 2px var(--dark); }
+
+    /* ── Vélos minimalistes (Profil) ── */
+    .bike {
+      position: absolute;
+      pointer-events: none;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .wheel-spin { transform-box: fill-box; transform-origin: center; animation: spin 6s linear infinite; }
+    .bike-1 { width: 360px; top: 70px; left: -90px; stroke: var(--blush); stroke-width: 3.5; opacity: .9; animation: bob 5s ease-in-out infinite; }
+    .bike-2 { width: 210px; bottom: 110px; right: 5vw; stroke: var(--accent); stroke-width: 3; opacity: .35; animation: bob 4s ease-in-out infinite .6s; }
+    .bike-3 { width: 120px; top: 95px; right: 17vw; stroke: var(--sage); stroke-width: 3.5; opacity: .5; animation: bob 4.5s ease-in-out infinite 1.2s; }
+    .bike .hub { fill: var(--pop); stroke: none; }
+    .ride-track {
+      position: absolute; left: 0; right: 0; bottom: 48px; height: 40px;
+      border-bottom: 2px dotted rgba(var(--accent-rgb),.25);
+      pointer-events: none; overflow: hidden;
+    }
+    .ride-track .bike { position: absolute; width: 64px; bottom: 2px; left: -80px;
+      stroke: var(--accent); stroke-width: 4; opacity: .55;
+      animation: ride 26s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes ride { to { transform: translateX(calc(100vw + 160px)); } }
+    @media (prefers-reduced-motion: reduce) {
+      .bike, .wheel-spin, .ride-track .bike { animation: none !important; }
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,7 +167,7 @@
       padding: 18px 48px;
       background: rgba(245, 237, 228, 0.88);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(193,127,94,.15);
+      border-bottom: 1px solid rgba(var(--accent-rgb),.15);
     }
     .nav-logo {
       font-family: 'Cormorant Garamond', serif;
@@ -101,15 +186,8 @@
       text-decoration: none;
       transition: color .2s;
     }
-    .nav-links a:hover { color: var(--terracotta); }
+    .nav-links a:hover { color: var(--accent); }
 
-    /* ── Blob decorations ── */
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: .55;
-    }
 
     /* ── Profil ── */
     #Profil {
@@ -119,23 +197,6 @@
       padding: 120px 8vw 80px;
       position: relative;
       overflow: hidden;
-    }
-    .Profil-blob-1 {
-      width: 320px; height: 320px;
-      background: var(--blush);
-      top: 60px; left: -80px;
-    }
-    .Profil-blob-2 {
-      width: 180px; height: 180px;
-      background: var(--terracotta);
-      opacity: .25;
-      bottom: 120px; right: 6vw;
-    }
-    .Profil-blob-3 {
-      width: 110px; height: 110px;
-      background: var(--sage);
-      opacity: .4;
-      top: 80px; right: 18vw;
     }
     .Profil-inner {
       display: grid;
@@ -153,7 +214,7 @@
       width: 300px; height: 380px;
       border-radius: 50%;
       overflow: hidden;
-      border: 3px solid rgba(193,127,94,.3);
+      border: 3px solid rgba(var(--accent-rgb),.3);
     }
     .Profil-photo-oval img {
       width: 100%; height: 100%;
@@ -162,15 +223,16 @@
     /* Placeholder when no real photo */
     .Profil-photo-placeholder {
       width: 300px; height: 380px;
+      object-fit: cover;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--blush) 0%, var(--terracotta) 100%);
+      background: linear-gradient(135deg, var(--blush) 0%, var(--accent) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cormorant Garamond', serif;
       font-size: 5rem;
       color: rgba(255,255,255,.7);
-      border: 3px solid rgba(193,127,94,.3);
+      border: 3px solid rgba(var(--accent-rgb),.3);
     }
     .Profil-text h1 {
       font-family: 'Cormorant Garamond', serif;
@@ -179,7 +241,7 @@
       line-height: 1.1;
       margin-bottom: 28px;
     }
-    .Profil-text h1 span { color: var(--terracotta); }
+    .Profil-text h1 span { color: var(--accent); }
     .Profil-text p {
       color: var(--mid);
       font-size: 1.05rem;
@@ -195,8 +257,8 @@
     .tag {
       padding: 6px 18px;
       border-radius: 40px;
-      border: 1px solid var(--terracotta);
-      color: var(--terracotta);
+      border: 1px solid var(--accent);
+      color: var(--accent);
       font-size: .78rem;
       letter-spacing: .08em;
       text-transform: uppercase;
@@ -219,7 +281,7 @@
       font-size: .72rem;
       letter-spacing: .2em;
       text-transform: uppercase;
-      color: var(--terracotta);
+      color: var(--accent);
       margin-bottom: 12px;
     }
     .section-title {
@@ -242,7 +304,7 @@
       background: var(--card-bg);
       border-radius: 20px;
       padding: 40px;
-      border: 1px solid rgba(193,127,94,.12);
+      border: 1px solid rgba(var(--accent-rgb),.12);
       transition: transform .3s ease, box-shadow .3s ease;
     }
     .card:hover {
@@ -290,7 +352,7 @@
       align-items: center;
       gap: 8px;
       padding: 10px 22px;
-      background: var(--terracotta);
+      background: var(--accent);
       color: #fff;
       border-radius: 40px;
       text-decoration: none;
@@ -303,8 +365,8 @@
     .link-pill:hover { opacity: .88; transform: translateY(-1px); }
     .link-pill.outline {
       background: transparent;
-      border: 1.5px solid var(--terracotta);
-      color: var(--terracotta);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
     }
 
     /* ── Tools list ── */
@@ -316,7 +378,7 @@
     }
     .tool-chip {
       padding: 5px 14px;
-      background: rgba(138,158,140,.18);
+      background: rgba(var(--sage-rgb),.16);
       color: var(--sage);
       border-radius: 6px;
       font-size: .78rem;
@@ -335,6 +397,95 @@
 
     /* ── Section: gestion-communauté ── */
     #gestion { background: var(--cream); }
+
+    .gestion-intro { color: var(--mid); max-width: 680px; margin: -20px 0 56px; font-size: 1.02rem; }
+    .step-label {
+      display: flex; align-items: center; gap: 14px;
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 22px;
+    }
+    .step-label::after { content: ""; flex: 1; height: 1px; background: rgba(var(--accent-rgb),.18); }
+    .step-label b {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600;
+      letter-spacing: 0; color: var(--pop);
+    }
+
+    /* Audit */
+    .audit-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: center; margin-bottom: 96px; }
+    .audit-list { list-style: none; margin-top: 18px; display: grid; gap: 12px; }
+    .audit-list li { display: flex; gap: 12px; color: var(--mid); font-size: .92rem; }
+    .audit-list li::before { content: "→"; color: var(--accent); font-weight: 500; }
+    .audit-shot {
+      width: 100%; border-radius: 14px; cursor: zoom-in;
+      box-shadow: 0 24px 60px rgba(30,38,32,.14);
+      border: 1px solid rgba(var(--accent-rgb),.15);
+      transition: transform .3s ease;
+    }
+    .audit-shot:hover { transform: scale(1.015); }
+    .zoom-hint { font-size: .72rem; color: var(--light-text); margin-top: 10px; text-align: right; }
+
+    /* Résultats (tableau de bord synthèse) */
+    .results {
+      background: var(--dark); color: #f4efe5;
+      border-radius: 24px; padding: 48px; margin-bottom: 96px;
+    }
+    .results h3 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; margin-bottom: 8px;
+    }
+    .results h3 em { color: var(--pop); font-style: italic; }
+    .results .sub { color: rgba(244,239,229,.6); font-size: .88rem; margin-bottom: 40px; }
+    .growth { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .growth-item {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px; padding: 24px 20px 20px; text-align: center;
+    }
+    .growth-item .pct {
+      font-family: 'Cormorant Garamond', serif; font-weight: 600; white-space: nowrap;
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1; color: var(--pop);
+    }
+    .growth-item .lbl { font-size: .82rem; margin: 8px 0 20px; }
+    .duo { display: flex; justify-content: center; align-items: flex-end; gap: 14px; height: 130px; }
+    .duo div { width: 42px; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+    .duo span { font-size: .72rem; margin-bottom: 6px; color: rgba(244,239,229,.75); }
+    .duo i {
+      display: block; border-radius: 8px 8px 3px 3px; height: 0;
+      transition: height 1.2s cubic-bezier(.2,.7,.2,1);
+    }
+    .duo .avant i { background: rgba(244,239,229,.22); }
+    .duo .apres i { background: var(--pop); }
+    .visible .duo i { height: var(--h); }
+    .duo-legend { display: flex; justify-content: center; gap: 14px; margin-top: 8px; font-size: .68rem; color: rgba(244,239,229,.5); }
+    .duo-legend span { width: 42px; }
+    .results .note { margin-top: 28px; font-size: .72rem; color: rgba(244,239,229,.45); }
+    @media (max-width: 900px) {
+      .growth { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .growth-item { padding: 20px 10px 16px; }
+      .growth-item .pct { font-size: 1.7rem; }
+      .duo div { width: 36px; }
+      .results { padding: 32px 18px; }
+    }
+
+    /* Reels */
+    .reels { display: grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items: center; }
+    .reel { width: 240px; }
+    .reel video {
+      width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block;
+      border-radius: 20px; background: var(--dark);
+      border: 1px solid rgba(var(--accent-rgb),.15);
+      box-shadow: 0 20px 50px rgba(30,38,32,.15);
+    }
+    .reel .cap { margin-top: 12px; font-size: .8rem; color: var(--mid); }
+    .reel .cap strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+    .reel .stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .reel .stats span { font-size: .72rem; padding: 3px 10px; border-radius: 20px; background: rgba(var(--accent-rgb),.1); color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .audit-grid { grid-template-columns: 1fr; }
+      .reels { grid-template-columns: 1fr; justify-items: center; }
+      .bike-1 { width: 220px; }
+      .bike-3 { display: none; }
+    }
 
     /* ── Section: Gestion-Evenementiel ── */
     #gestion-evenementiel { background: var(--card-bg); }
@@ -360,7 +511,7 @@
       background: var(--cream);
       border-radius: 16px;
       padding: 28px;
-      border: 1px solid rgba(193,127,94,.15);
+      border: 1px solid rgba(var(--accent-rgb),.15);
       transition: transform .25s ease, box-shadow .25s ease;
       overflow: visible;
     }
@@ -372,7 +523,7 @@
       font-size: .7rem;
       letter-spacing: .15em;
       text-transform: uppercase;
-      color: var(--terracotta);
+      color: var(--accent);
       margin-bottom: 10px;
     }
     .article-card h4 {
@@ -386,12 +537,12 @@
     .article-card a {
       display: inline-block;
       margin-top: 14px;
-      color: var(--terracotta);
+      color: var(--accent);
       font-size: .82rem;
       text-decoration: none;
-      border-bottom: 1px solid rgba(193,127,94,.4);
+      border-bottom: 1px solid rgba(var(--accent-rgb),.4);
     }
-    .article-card a:hover { border-color: var(--terracotta); }
+    .article-card a:hover { border-color: var(--accent); }
 
     /* ── Shopify mockup ── */
     .shopify-screens {
@@ -402,7 +553,7 @@
     .screen {
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(193,127,94,.2);
+      border: 1px solid rgba(var(--accent-rgb),.2);
       background: #fff;
     }
     .screen-bar {
@@ -433,7 +584,7 @@
 
     /* ── Event blocks ── */
     .event-block {
-      border-left: 3px solid var(--terracotta);
+      border-left: 3px solid var(--accent);
       padding-left: 20px;
       margin-bottom: 28px;
     }
@@ -450,7 +601,7 @@
       background: var(--cream);
       border-radius: 16px;
       padding: 28px;
-      border: 1px solid rgba(193,127,94,.15);
+      border: 1px solid rgba(var(--accent-rgb),.15);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -464,10 +615,10 @@
     .radio-card p { font-size: .88rem; color: var(--mid); }
     .radio-card a {
       margin-top: 6px;
-      color: var(--terracotta);
+      color: var(--accent);
       font-size: .82rem;
       text-decoration: none;
-      border-bottom: 1px solid rgba(193,127,94,.4);
+      border-bottom: 1px solid rgba(var(--accent-rgb),.4);
       width: fit-content;
     }
 
@@ -526,19 +677,50 @@
       <li><a href="#radio">Radio</a></li>
     </ul>
   </nav>
+  <div class="palette-picker" id="palette-picker">
+    Palette :
+    <button data-p="houblon" title="Houblon" style="background:linear-gradient(135deg,#2f5a45 50%,#d9a531 50%)"></button>
+    <button data-p="velo" title="Vélo rétro" style="background:linear-gradient(135deg,#c4432c 50%,#26306b 50%)"></button>
+    <button data-p="encre" title="Bleu encre" style="background:linear-gradient(135deg,#36428f 50%,#f0a04b 50%)"></button>
+    <button data-p="terracotta" title="Terracotta (origine)" style="background:linear-gradient(135deg,#c17f5e 50%,#8a9e8c 50%)"></button>
+  </div>
   <div id="zoom-overlay">
     <img id="zoom-overlay-img" src="" alt="" />
   </div>
   <!-- ── Profil ── -->
   <section id="Profil">
-    <div class="blob Profil-blob-1"></div>
-    <div class="blob Profil-blob-2"></div>
-    <div class="blob Profil-blob-3"></div>
+    <!-- Vélos minimalistes (dessin réutilisable) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <g id="bike-shape">
+          <!-- roues -->
+          <circle cx="32" cy="68" r="24"/>
+          <circle cx="128" cy="68" r="24"/>
+          <g class="wheel-spin"><circle cx="32" cy="68" r="24" stroke="none"/><path d="M32 46v44M10 68h44M16.5 52.5l31 31M47.5 52.5l-31 31" opacity=".45" style="stroke-width:1.2"/></g>
+          <g class="wheel-spin"><circle cx="128" cy="68" r="24" stroke="none"/><path d="M128 46v44M106 68h44M112.5 52.5l31 31M143.5 52.5l-31 31" opacity=".45" style="stroke-width:1.2"/></g>
+          <!-- cadre -->
+          <path d="M32 68 L76 68 L62 34 Z"/>
+          <path d="M62 34 L113 34 L76 68"/>
+          <path d="M113 34 L128 68"/>
+          <!-- selle + guidon -->
+          <path d="M62 34 L59 24 M51 23 H68"/>
+          <path d="M113 34 L109 22 L120 18"/>
+          <!-- pédalier -->
+          <circle cx="76" cy="68" r="5"/>
+          <path d="M76 68 L84 78 M80 78 H89"/>
+        </g>
+      </defs>
+    </svg>
+    <svg class="bike bike-1" viewBox="0 0 160 100" aria-hidden="true"><use href="#bike-shape"/><circle class="hub" cx="32" cy="68" r="3.5"/><circle class="hub" cx="128" cy="68" r="3.5"/></svg>
+    <svg class="bike bike-2" viewBox="0 0 160 100" aria-hidden="true"><use href="#bike-shape"/></svg>
+    <svg class="bike bike-3" viewBox="0 0 160 100" aria-hidden="true"><use href="#bike-shape"/></svg>
+    <div class="ride-track" aria-hidden="true">
+      <svg class="bike" viewBox="0 0 160 100"><use href="#bike-shape"/><circle class="hub" cx="32" cy="68" r="4"/><circle class="hub" cx="128" cy="68" r="4"/></svg>
+    </div>
 
     <div class="Profil-inner">
       <div class="Profil-photo-wrap fade-up">
         <img src="Moi.jpg" alt="Jérémy Savard" class="Profil-photo-placeholder"></div>
-      </div>
 
       <div class="Profil-text fade-up" style="transition-delay:.15s">
         <p class="section-label">Portfolio</p>
@@ -605,11 +787,11 @@
 
         <div class="split-aside">
           <!-- Clip 1 -->
-          <video controls viewBox="0 0 480 320" src="Clip.mp4" style="width:100%;border-radius:20px;background:#faf4ef;border:1px solid rgba(193,127,94,.15)">
+          <video controls viewBox="0 0 480 320" src="Clip.mp4" style="width:100%;border-radius:20px;background:#faf4ef;border:1px solid rgba(var(--accent-rgb),.15)">
               Votre navigateur ne supporte pas la lecture de vidéos.
           </video>
           <!-- Clip 2 -->
-          <video controls viewBox="0 0 480 320" src="clip format tiktok.mp4" style="width:60%;border-radius:20px;background:#faf4ef;border:1px solid rgba(193,127,94,.15)">
+          <video controls viewBox="0 0 480 320" src="clip format tiktok.mp4" style="width:60%;border-radius:20px;background:#faf4ef;border:1px solid rgba(var(--accent-rgb),.15)">
               Votre navigateur ne supporte pas la lecture de vidéos.
           </video>
         </div>
@@ -622,36 +804,125 @@
   <!-- ── Gestion de communauté en ligne ── -->
   <section id="gestion">
     <div class="section-inner">
-      <p class="section-label fade-up">MEYEUR</p>
+      <p class="section-label fade-up">Le Bièrologue</p>
       <h2 class="section-title fade-up">Gestion de communauté<br/>en ligne</h2>
+      <p class="gestion-intro fade-up">
+        À mon arrivée au Bièrologue, j'ai commencé par un audit des réseaux sociaux
+        pour comprendre ce qui fonctionnait vraiment. J'ai ensuite ajusté la stratégie
+        de contenu à partir de ces constats, puis mesuré les résultats avec un
+        tableau de bord de suivi.
+      </p>
 
-    <div class="two-col">
-      <div class="card fade-up" style="height: 50%;">
-        <h3>Pilier de contenu </h3>
-        <p>
-            L'un des piliers de contenu développés dans le cadre du plan de
-            communication conçu pour MEYEUR. Ce concept met de l'avant la
-            polyvalence et la spontanéité de la marque en démontrant comment
-            ses jeux s'intègrent naturellement à une multitude de contextes.
-        </p>
-      </div>
-      <div class="card fade-up" style="width:135%; padding:20px; background:rgba(193,127,94,.08); border-radius:12px;">
-        <p style="font-size:.88rem;"> <img src="COM132_STRAT_page-0001.jpg" style="width:100%;" />
-        </p>
-      </div>
-    </div>
-        <div class="card fade-up" style=" width:930px;transition-delay:.1s; margin-top:32px;">
-          <h3>Calendrier de contenu</h3>
+      <!-- 01 — Audit -->
+      <p class="step-label fade-up"><b>01</b> L'audit</p>
+      <div class="audit-grid">
+        <div class="card fade-up">
+          <h3>Audit et tableau de bord</h3>
           <p>
-            Le calendrier de contenu conçu dans le cadre du mandat pour MEYEUR
-            visait à optimiser la gestion de ses médias sociaux en renforçant
-            sa stratégie de contenu organique et en réduisant sa dépendance aux
-            campagnes publicitaires payantes.
+            J'ai conçu un tableau de bord qui fait le point sur le dernier trimestre :
+            portée, engagement, acquisition d'abonnés et croissance par plateforme,
+            à partir des données de Meta Business Suite. L'objectif était de passer
+            de l'intuition aux chiffres pour orienter les prochaines publications.
           </p>
-          <div style= "margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <img src="calendrier_de_contenu_meyeur_page-0001.jpg" style="width: 850px;" />
+          <ul class="audit-list">
+            <li>Les vidéos obtiennent 1,6× plus de vues et 2× plus de couverture que les images.</li>
+            <li>Instagram engage nettement mieux que Facebook (1,94 % contre 1,20 %).</li>
+            <li>La croissance stagne sur Facebook (+0,3 %) : l'effort doit se concentrer ailleurs.</li>
+          </ul>
+          <div class="tools">
+            <span class="tool-chip">Audit social média</span>
+            <span class="tool-chip">Meta Business Suite</span>
+            <span class="tool-chip">Excel</span>
+            <span class="tool-chip">Visualisation de données</span>
           </div>
         </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <img src="audit-bierologue.png" class="audit-shot zoom-img" alt="Tableau de bord de l'audit du dernier trimestre du Bièrologue : 40 727 vues, 1,7 % d'engagement moyen, 273 abonnés acquis" />
+          <p class="zoom-hint">Cliquer pour agrandir</p>
+        </div>
+      </div>
+
+      <!-- 02 — Résultats -->
+      <p class="step-label fade-up"><b>02</b> Les résultats</p>
+      <div class="results fade-up">
+        <h3>Moins de publications, <em>beaucoup plus de portée.</em></h3>
+        <p class="sub">Instagram, par publication · 25 août – 26 nov. 2026 comparé à la même période en 2025</p>
+
+        <div class="growth">
+          <div class="growth-item">
+            <div class="pct">+185&nbsp;%</div>
+            <div class="lbl">Vues</div>
+            <div class="duo">
+              <div class="avant"><span>514</span><i style="--h:35%"></i></div>
+              <div class="apres"><span>1 462</span><i style="--h:100%"></i></div>
+            </div>
+            <div class="duo-legend"><span>2025</span><span>2026</span></div>
+          </div>
+          <div class="growth-item">
+            <div class="pct">+259&nbsp;%</div>
+            <div class="lbl">Personnes rejointes</div>
+            <div class="duo">
+              <div class="avant"><span>233</span><i style="--h:28%"></i></div>
+              <div class="apres"><span>839</span><i style="--h:100%"></i></div>
+            </div>
+            <div class="duo-legend"><span>2025</span><span>2026</span></div>
+          </div>
+          <div class="growth-item">
+            <div class="pct">+423&nbsp;%</div>
+            <div class="lbl">Interactions</div>
+            <div class="duo">
+              <div class="avant"><span>6</span><i style="--h:19%"></i></div>
+              <div class="apres"><span>31</span><i style="--h:100%"></i></div>
+            </div>
+            <div class="duo-legend"><span>2025</span><span>2026</span></div>
+          </div>
+          <div class="growth-item">
+            <div class="pct">+84&nbsp;%</div>
+            <div class="lbl">Taux d'engagement</div>
+            <div class="duo">
+              <div class="avant"><span>1,2&nbsp;%</span><i style="--h:55%"></i></div>
+              <div class="apres"><span>2,1&nbsp;%</span><i style="--h:100%"></i></div>
+            </div>
+            <div class="duo-legend"><span>2025</span><span>2026</span></div>
+          </div>
+        </div>
+
+        <p class="note">Avec 61 % moins de publications · 278 nouveaux abonnés en 90 jours · Source : exports Meta</p>
+      </div>
+
+      <!-- 03 — Contenus -->
+      <p class="step-label fade-up"><b>03</b> Contenus produits</p>
+      <div class="reels">
+        <div class="card fade-up">
+          <h3>Des reels pensés pour la portée</h3>
+          <p>
+            Suite à l'audit, la vidéo courte est devenue le format principal :
+            tournage en boutique et sur le terrain, montage vertical et
+            diffusion croisée sur Instagram et Facebook.
+          </p>
+          <div class="tools">
+            <span class="tool-chip">Reels</span>
+            <span class="tool-chip">Tournage mobile</span>
+            <span class="tool-chip">Montage vertical</span>
+          </div>
+        </div>
+        <div class="reel fade-up" style="transition-delay:.1s">
+          <video controls playsinline preload="metadata" poster="bierologue-reel-1.jpg" src="bierologue-reel-1.mp4">
+            Votre navigateur ne supporte pas la lecture de vidéos.
+          </video>
+          <div class="cap"><strong>Reel du 27 août</strong>
+            <div class="stats"><span>1 971 vues IG</span><span>2 100 vues FB</span><span>10 partages</span></div>
+          </div>
+        </div>
+        <div class="reel fade-up" style="transition-delay:.2s">
+          <video controls playsinline preload="metadata" poster="bierologue-reel-2.jpg" src="bierologue-reel-2.mp4">
+            Votre navigateur ne supporte pas la lecture de vidéos.
+          </video>
+          <div class="cap"><strong>Salon des vins, 16 novembre</strong>
+            <div class="stats"><span>801 vues IG</span><span>505 vues FB</span><span>18 clics FB</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -687,7 +958,6 @@
           <div class="Profil-photo-wrap fade-up"style="width:150%;height:100%;margin-top:32px;transition-delay:.1s;">
             <img src="moibaril34.jpg" alt="Jérémy Savard" class="Profil-photo-placeholder"></div>
           </div>
-      </div>
       <div>
         <div class="shopify-screens"style="margin-top:32px;transition-delay:.1s;display: flex;flex-wrap:wrap;justify-content:center;">
           <div class="screen"style="width:930px;height:600px;">
@@ -720,7 +990,7 @@
             </a>
           </div>
           <div>
-             <video controls viewBox="0 0 480 320" src="prestaride.mp4" style="width:50%;border-radius:20px;background:#faf4ef;border:1px solid rgba(193,127,94,.15);margin-top:16px;">
+             <video controls viewBox="0 0 480 320" src="prestaride.mp4" style="width:50%;border-radius:20px;background:#faf4ef;border:1px solid rgba(var(--accent-rgb),.15);margin-top:16px;">
               Votre navigateur ne supporte pas la lecture de vidéos.
               </video>
           </div>
@@ -738,7 +1008,7 @@
             </a>
           </div>
           <div>
-             <video controls viewBox="0 0 480 320" src="beerrun.mp4" style="width:50%;border-radius:20px;background:#faf4ef;border:1px solid rgba(193,127,94,.15);margin-top:16px;">
+             <video controls viewBox="0 0 480 320" src="beerrun.mp4" style="width:50%;border-radius:20px;background:#faf4ef;border:1px solid rgba(var(--accent-rgb),.15);margin-top:16px;">
               Votre navigateur ne supporte pas la lecture de vidéos.
               </video>
           </div>
@@ -759,7 +1029,7 @@
         Plusieurs articles rédigés en tant que collaborateur et stagiaire
         pour le Journal <em>Le Collectif</em>.
       </p>
-      <div style="display:flex;flex-warp:wrap;gap:28px;">
+      <div style="display:flex;flex-wrap:wrap;gap:28px;">
 
         <div class="article-card fade-up" style="width: 300px;">
           <div class="eyebrow">Le Collectif — Critique cinéma</div>
@@ -780,7 +1050,7 @@
         </div>
 
       </div>
-      <div style="display:flex;flex-warp:wrap;gap:28px; margin-top:32px;">
+      <div style="display:flex;flex-wrap:wrap;gap:28px; margin-top:32px;">
         <div class="article-card fade-up" style="width: 300px;transition-delay:.2s">
           <div class="eyebrow">Le Collectif — Littérature</div>
           <h4>Plessis, par Joël Bégin</h4>
@@ -818,7 +1088,7 @@
             Analyse de la montée des mouvements d'extrême droite, diffusée
             sur les ondes de CFAK 88.3 FM.
           </p>
-          <audio controls src="Le NEUF - C'est quoi de l'extrême droite (JAY) - 04 février 2025.mp3" style="width:100%;border-radius:12px;background:#faf4ef;border:1px solid rgba(193,127,94,.15);margin-top:16px;">
+          <audio controls src="Le NEUF - C'est quoi de l'extrême droite (JAY) - 04 février 2025.mp3" style="width:100%;border-radius:12px;background:#faf4ef;border:1px solid rgba(var(--accent-rgb),.15);margin-top:16px;">
               Votre navigateur ne supporte pas la lecture de l'audio.
           </audio>
           <a href="https://le-sept.castos.com/episodes/le-neuf-cest-quoi-de-lextreme-droite-jay-04-fevrier-2025" target="_blank" rel="noopener">Source CFAK →</a>        
@@ -827,7 +1097,7 @@
         <div class="radio-card fade-up" style="transition-delay:.1s">
           <div class="icon">🎙️</div>
           <h4>Capsule sur les clivages politiques</h4>
-          <video controls viewBox="0 0 480 320" src="CFAKClivages.mp4" style="width:100%;border-radius:12px;background:#faf4ef;border:1px solid rgba(193,127,94,.15);margin-top:16px;">
+          <video controls viewBox="0 0 480 320" src="CFAKClivages.mp4" style="width:100%;border-radius:12px;background:#faf4ef;border:1px solid rgba(var(--accent-rgb),.15);margin-top:16px;">
               Votre navigateur ne supporte pas la lecture de vidéos.
           </video>
           <a href="https://www.instagram.com/reel/DUbQiyZlYn3/" target="_blank" rel="noopener">Source CFAK →</a>
@@ -840,7 +1110,7 @@
             Entrevue réalisée à l'occasion de la sortie du recueil de Sonia Bolduc :
             <em>On exclut la personne qui parle</em>.
           </p>
-          <audio controls src="Le Douze - Sonia Bolduc nous présente  On exclut la personne qui parle - 07 avril.mp3" style="width:100%;border-radius:12px;background:#faf4ef;border:1px solid rgba(193,127,94,.15);margin-top:16px;">
+          <audio controls src="Le Douze - Sonia Bolduc nous présente  On exclut la personne qui parle - 07 avril.mp3" style="width:100%;border-radius:12px;background:#faf4ef;border:1px solid rgba(var(--accent-rgb),.15);margin-top:16px;">
               Votre navigateur ne supporte pas la lecture de l'audio.
           </audio>
           <a href="https://le-douze.castos.com/episodes/le-douze-sonia-bolduc-nous-presente-on-exclut-la-personne-qui-parle-07-avril" target="_blank" rel="noopener">Source CFAK →</a>
@@ -886,6 +1156,20 @@ document.querySelectorAll('.zoom-img').forEach(img => {
 overlay.addEventListener('click', () => {
   overlay.classList.remove('active');
 });
+
+// Sélecteur de palette : ajouter ?couleurs à l'adresse pour l'afficher
+const picker = document.getElementById('palette-picker');
+if (new URLSearchParams(location.search).has('couleurs')) {
+  picker.classList.add('on');
+  const mark = p => picker.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.p === p));
+  mark(document.documentElement.dataset.palette);
+  picker.addEventListener('click', e => {
+    const p = e.target.dataset && e.target.dataset.p;
+    if (!p) return;
+    document.documentElement.dataset.palette = p;
+    mark(p);
+  });
+}
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') overlay.classList.remove('active');
