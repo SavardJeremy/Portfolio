@@ -426,38 +426,39 @@
 
     /* Résultats (tableau de bord synthèse) */
     .results {
-      background: var(--dark); color: #f4efe5;
+      background: var(--card-bg); color: var(--dark);
+      border: 1px solid rgba(var(--accent-rgb),.12);
       border-radius: 24px; padding: 48px; margin-bottom: 96px;
     }
     .results h3 {
       font-family: 'Cormorant Garamond', serif; font-weight: 400;
       font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; margin-bottom: 8px;
     }
-    .results h3 em { color: var(--pop); font-style: italic; }
-    .results .sub { color: rgba(244,239,229,.6); font-size: .88rem; margin-bottom: 40px; }
+    .results h3 em { color: var(--accent); font-style: italic; }
+    .results .sub { color: var(--mid); font-size: .88rem; margin-bottom: 40px; }
     .growth { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .growth-item {
-      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      background: var(--cream); border: 1px solid rgba(var(--accent-rgb),.1);
       border-radius: 18px; padding: 24px 20px 20px; text-align: center;
     }
     .growth-item .pct {
       font-family: 'Cormorant Garamond', serif; font-weight: 600; white-space: nowrap;
-      font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1; color: var(--pop);
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1; color: var(--accent);
     }
-    .growth-item .lbl { font-size: .82rem; margin: 8px 0 20px; }
+    .growth-item .lbl { font-size: .82rem; margin: 8px 0 20px; color: var(--mid); }
     .duo { display: flex; justify-content: center; align-items: flex-end; gap: 14px; height: 130px; }
     .duo div { width: 42px; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
-    .duo span { font-size: .72rem; margin-bottom: 6px; color: rgba(244,239,229,.75); }
+    .duo span { font-size: .72rem; margin-bottom: 6px; color: var(--mid); }
     .duo i {
       display: block; border-radius: 8px 8px 3px 3px; height: 0;
       transition: height 1.2s cubic-bezier(.2,.7,.2,1);
     }
-    .duo .avant i { background: rgba(244,239,229,.22); }
+    .duo .avant i { background: rgba(var(--accent-rgb),.15); }
     .duo .apres i { background: var(--pop); }
     .visible .duo i { height: var(--h); }
-    .duo-legend { display: flex; justify-content: center; gap: 14px; margin-top: 8px; font-size: .68rem; color: rgba(244,239,229,.5); }
+    .duo-legend { display: flex; justify-content: center; gap: 14px; margin-top: 8px; font-size: .68rem; color: var(--light-text); }
     .duo-legend span { width: 42px; }
-    .results .note { margin-top: 28px; font-size: .72rem; color: rgba(244,239,229,.45); }
+    .results .note { margin-top: 28px; font-size: .72rem; color: var(--light-text); }
     @media (max-width: 900px) {
       .growth { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .growth-item { padding: 20px 10px 16px; }
@@ -819,16 +820,11 @@
         <div class="card fade-up">
           <h3>Audit et tableau de bord</h3>
           <p>
-            J'ai conçu un tableau de bord qui fait le point sur le dernier trimestre :
-            portée, engagement, acquisition d'abonnés et croissance par plateforme,
-            à partir des données de Meta Business Suite. L'objectif était de passer
-            de l'intuition aux chiffres pour orienter les prochaines publications.
+            J'ai conçu un tableau de bord qui faisait le point sur le dernier trimestre :
+            portée, engagement, acquisition d'abonnés et croissance par plateforme. Ce qui
+            m'a permis de faire le point sur l'état des réseaux sociaux et de proposer des 
+            ajustements stratégiques pour améliorer la performance.
           </p>
-          <ul class="audit-list">
-            <li>Les vidéos obtiennent 1,6× plus de vues et 2× plus de couverture que les images.</li>
-            <li>Instagram engage nettement mieux que Facebook (1,94 % contre 1,20 %).</li>
-            <li>La croissance stagne sur Facebook (+0,3 %) : l'effort doit se concentrer ailleurs.</li>
-          </ul>
           <div class="tools">
             <span class="tool-chip">Audit social média</span>
             <span class="tool-chip">Meta Business Suite</span>
@@ -838,15 +834,13 @@
         </div>
         <div class="fade-up" style="transition-delay:.1s">
           <img src="audit-bierologue.png" class="audit-shot zoom-img" alt="Tableau de bord de l'audit du dernier trimestre du Bièrologue : 40 727 vues, 1,7 % d'engagement moyen, 273 abonnés acquis" />
-          <p class="zoom-hint">Cliquer pour agrandir</p>
         </div>
       </div>
 
       <!-- 02 — Résultats -->
       <p class="step-label fade-up"><b>02</b> Les résultats</p>
       <div class="results fade-up">
-        <h3>Moins de publications, <em>beaucoup plus de portée.</em></h3>
-        <p class="sub">Instagram, par publication · 25 août – 26 nov. 2026 comparé à la même période en 2025</p>
+        <h3>Avec un plan, <em>c'est facile.</em></h3>
 
         <div class="growth">
           <div class="growth-item">
@@ -887,7 +881,6 @@
           </div>
         </div>
 
-        <p class="note">Avec 61 % moins de publications · 278 nouveaux abonnés en 90 jours · Source : exports Meta</p>
       </div>
 
       <!-- 03 — Contenus -->
@@ -897,8 +890,8 @@
           <h3>Des reels pensés pour la portée</h3>
           <p>
             Suite à l'audit, la vidéo courte est devenue le format principal :
-            tournage en boutique et sur le terrain, montage vertical et
-            diffusion croisée sur Instagram et Facebook.
+            tournage en boutique et sur le terrain, montage vertical, mais
+            surtout beaucoup de plaisir!
           </p>
           <div class="tools">
             <span class="tool-chip">Reels</span>
@@ -910,17 +903,11 @@
           <video controls playsinline preload="metadata" poster="bierologue-reel-1.jpg" src="bierologue-reel-1.mp4">
             Votre navigateur ne supporte pas la lecture de vidéos.
           </video>
-          <div class="cap"><strong>Reel du 27 août</strong>
-            <div class="stats"><span>1 971 vues IG</span><span>2 100 vues FB</span><span>10 partages</span></div>
-          </div>
         </div>
         <div class="reel fade-up" style="transition-delay:.2s">
           <video controls playsinline preload="metadata" poster="bierologue-reel-2.jpg" src="bierologue-reel-2.mp4">
             Votre navigateur ne supporte pas la lecture de vidéos.
           </video>
-          <div class="cap"><strong>Salon des vins, 16 novembre</strong>
-            <div class="stats"><span>801 vues IG</span><span>505 vues FB</span><span>18 clics FB</span></div>
-          </div>
         </div>
       </div>
     </div>
